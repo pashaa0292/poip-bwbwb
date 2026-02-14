@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Buy Poop™</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Comic Sans MS', cursive, sans-serif;
+        }
+        body {
+            background: linear-gradient(135deg, #8b4513, #d2691e);
+            color: #fff;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px;
+            overflow-x: hidden;
+        }
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        h1 {
+            font-size: 3rem;
+            text-shadow: 3px 3px 0 #654321;
+            color: #ffd700;
+        }
+        .tagline {
+            font-size: 1.2rem;
+            color: #ffebcd;
+            margin-top: 10px;
+        }
+        .product {
+            background: #a0522d;
+            border-radius: 20px;
+            padding: 30px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            margin-bottom: 40px;
+            border: 5px dashed #ffd700;
+            max-width: 500px;
+            width: 90%;
+        }
+        .poop-img {
+            width: 150px;
+            height: 150px;
+            background: #654321;
+            border-radius: 50% 50% 40% 40%;
+            margin: 0 auto 20px;
+            position: relative;
+            box-shadow: inset 0 0 20px #000;
+        }
+        .poop-img::after {
+            content: '';
+            position: absolute;
+            top: 20px;
+            left: 30px;
+            width: 30px;
+            height: 30px;
+            background: #8b4513;
+            border-radius: 50%;
+            box-shadow: 40px 10px 0 #8b4513, 20px 50px 0 #8b4513, 60px 60px 0 #8b4513;
+        }
+        .price {
+            font-size: 2.5rem;
+            color: #ffd700;
+            margin: 15px 0;
+        }
+        .buy-btn {
+            background: #ff4500;
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            font-size: 1.5rem;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: 0.3s;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            box-shadow: 0 5px 0 #8b0000;
+        }
+        .buy-btn:hover {
+            background: #ff6347;
+            transform: translateY(-5px);
+            box-shadow: 0 10px 0 #8b0000;
+        }
+        .buy-btn:active {
+            transform: translateY(0);
+            box-shadow: 0 2px 0 #8b0000;
+        }
+        .animation-area {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1000;
+            display: none;
+        }
+        .poop-throw {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 100px;
+            height: 100px;
+            background: #654321;
+            border-radius: 50% 50% 40% 40%;
+            animation: throw 2s forwards;
+            box-shadow: inset 0 0 15px #000;
+        }
+        @keyframes throw {
+            0% {
+                transform: translate(-50%, -50%) scale(1);
+                opacity: 1;
+            }
+            50% {
+                transform: translate(100vw, -100vh) scale(0.8);
+                opacity: 0.8;
+            }
+            100% {
+                transform: translate(150vw, 100vh) scale(0);
+                opacity: 0;
+            }
+        }
+        .message {
+            position: fixed;
+            top: 20%;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(0,0,0,0.8);
+            color: #ffd700;
+            padding: 20px 40px;
+            border-radius: 15px;
+            font-size: 2rem;
+            z-index: 1001;
+            display: none;
+            text-align: center;
+            border: 3px solid #ff4500;
+        }
+        footer {
+            margin-top: 30px;
+            color: #ffebcd;
+            text-align: center;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>💩 Buy Poop™</h1>
+        <p class="tagline">The finest digital excrement since 2024</p>
+    </header>
+
+    <main class="product">
+        <div class="poop-img"></div>
+        <h2>Authentic Virtual Poop</h2>
+        <p>High-quality, odorless, pixel-perfect poop. Satisfaction guaranteed or your money back!*</p>
+        <div class="price">$0.00</div>
+        <button class="buy-btn" id="buyButton">BUY NOW</button>
+        <p style="margin-top: 15px; font-size: 0.8rem; color: #ffebcd;">*No refunds. Ever.</p>
+    </main>
+
+    <div class="animation-area" id="animationArea"></div>
+    <div class="message" id="message">POOP PURCHASED!<br><span style="font-size: 1rem;">Throwing it away...</span></div>
+
+    <footer>
+        <p>© 2024 Buy Poop™ Inc. | Not a real product | Please don't actually buy poop</p>
+    </footer>
+
+    <script>
+        const buyButton = document.getElementById('buyButton');
+        const animationArea = document.getElementById('animationArea');
+        const message = document.getElementById('message');
+
+        buyButton.addEventListener('click', function() {
+            // Disable button
+            buyButton.disabled = true;
+            buyButton.textContent = 'SOLD OUT!'; 
+            buyButton.style.background = '#808080';
+            
+            // Show message
+            message.style.display = 'block';
+            
+            // Show animation area
+            animationArea.style.display = 'block';
+            
+            // Create poop element
+            const poop = document.createElement('div');
+            poop.className = 'poop-throw';
+            animationArea.appendChild(poop);
+            
+            // Remove poop after animation
+            setTimeout(() => {
+                poop.remove();
+                message.style.display = 'none';
+                animationArea.style.display = 'none';
+                
+                // Show final message
+                alert('💩 Poop successfully purchased and disposed of! Thank you for your business!');
+            }, 2000);
+        });
+    </script>
+</body>
+</html>
